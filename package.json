@@ -1,22 +1,15 @@
 {
-  "name": "personal-website",
-  "version": "1.0.0",
-  "description": "A personal website to showcase projects and skills.",
-  "main": "index.html",
+  "name": "keeratrahman.github.io",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Keerat Rahman's personal website. Static HTML/CSS/JS served by GitHub Pages.",
   "scripts": {
-    "start": "live-server .",
-    "build": "echo 'Build step not defined'",
-    "test": "echo 'No tests defined'"
+    "start": "live-server --port=5500 --watch=index.html,styles,scripts,images",
+    "dev": "npm start"
   },
-  "keywords": [
-    "personal",
-    "website",
-    "portfolio"
-  ],
-  "author": "Your Name",
+  "author": "Keerat Rahman",
   "license": "MIT",
-  "dependencies": {},
   "devDependencies": {
-    "live-server": "^1.2.1"
+    "live-server": "^1.2.2"
   }
 }

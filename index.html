@@ -2,318 +2,774 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Keerat Rahman</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keerat Rahman · Security & Software Engineer</title>
+  <meta name="description" content="Keerat Rahman — Georgia Tech BS/MS Computer Science student focused on security engineering, identity & access management, and machine learning. Experience at Deloitte and Keysight Technologies." />
+  <meta name="author" content="Keerat Rahman" />
+  <meta name="theme-color" content="#070b14" />
+
+  <!-- Social previews (LinkedIn, Slack, iMessage, etc.) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Keerat Rahman · Security & Software Engineer" />
+  <meta property="og:description" content="Georgia Tech CS (BS/MS) · Security engineering, IAM, and ML. Previously at Deloitte and Keysight." />
+  <meta property="og:url" content="https://keeratrahman.github.io/" />
+  <meta property="og:image" content="https://keeratrahman.github.io/images/keerat.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23070b14'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='url(%23g)'%3EKR%3C/text%3E%3C/svg%3E" />
+
+  <!-- Apply saved / system theme before paint to avoid a flash -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles/style.css" />
 </head>
 <body>
-  <header>
-    <h1>Keerat Rahman</h1>
-    <p>
-      Email: <a href="mailto:keeratrahman@gmail.com">keeratrahman@gmail.com</a> | 
-      Phone: 470-218-6520 | 
-      <a href="https://linkedin.com/in/keerat-rahman" target="_blank">LinkedIn</a> |
-      <a href="https://github.com/keeratrahman" target="_blank">GitHub</a>
-    </p>
-    <nav class="site-nav">
-      <a href="#about-me">About</a>
-      <a href="#education">Education</a>
-      <a href="#work-experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="top">
+    <div class="nav__inner container">
+      <a href="#hero" class="nav__logo" aria-label="Keerat Rahman — home">
+        <span class="nav__logo-mark">KR</span>
+        <span class="nav__logo-text mono">~/keerat</span>
+      </a>
+
+      <nav class="nav__links" id="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#terminal">Terminal</a>
+        <a href="#contact" class="nav__cta">Let's talk</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn nav__burger" id="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main>
+  <main id="main">
 
-    <!-- About Me -->
-    <section class="bg-section fade-in" data-bg="images/AtlantaSkyline.jpg" id="about-me">
-      <div class="content-wrapper">
-        <h2>About Me</h2>
-        <div class="about-content">
-          <img src="images/keerat.jpeg" alt="Keerat Rahman" class="profile-pic fade-in">
-          <p class="fade-in">Hi! I'm Keerat Rahman, a Computer Science student at Georgia Tech pursuing a combined BS+MS with a focus in security engineering. I'm currently interning at Deloitte, where I work on Oracle Cloud IAM and role provisioning — designing least-privilege access models and RBAC structures for enterprise clients. I'm passionate about the intersection of identity, security, and software engineering, and I enjoy building projects that put that knowledge into practice, like my machine learning system for detecting insider threats.</p>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero__grid-bg" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="pill reveal">
+            <span class="pill__dot"></span>
+            Georgia Tech · BS/MS Computer Science · Security &amp; ML
+          </p>
+
+          <h1 class="hero__title reveal">
+            Hi, I'm <span class="gradient-text">Keerat Rahman</span>.
+          </h1>
+
+          <p class="hero__typed reveal mono" aria-live="polite">
+            <span class="hero__prompt">$</span> I work on
+            <span class="typed" id="typed">secure systems</span><span class="caret" aria-hidden="true"></span>
+          </p>
+
+          <p class="hero__lead reveal">
+            I'm a security-focused software engineer who has designed least-privilege access models at
+            <strong>Deloitte</strong>, shipped production engineering tools at <strong>Keysight Technologies</strong>,
+            and built ML systems that detect insider threats in millions of log events.
+          </p>
+
+          <div class="hero__ctas reveal">
+            <a href="#projects" class="btn btn--primary">
+              View my work
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#contact" class="btn btn--ghost">Get in touch</a>
+          </div>
+
+          <ul class="hero__socials reveal" aria-label="Social links">
+            <li>
+              <a href="https://github.com/keeratrahman" target="_blank" rel="noopener" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://linkedin.com/in/keerat-rahman" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.73v20.54C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:keeratrahman@gmail.com" aria-label="Email">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero__visual reveal">
+          <div class="portrait tilt" data-tilt>
+            <div class="portrait__ring" aria-hidden="true"></div>
+            <img src="images/keerat.jpg" alt="Keerat Rahman" width="750" height="1000" class="portrait__img" />
+            <div class="float-chip float-chip--1"><span class="dot dot--green"></span>Ex-Deloitte · Cyber</div>
+            <div class="float-chip float-chip--2"><span class="dot dot--blue"></span>Ex-Keysight · SWE</div>
+            <div class="float-chip float-chip--3"><span class="dot dot--gold"></span>Georgia Tech · 3.9 GPA</div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="Scroll to About">
+        <span class="scroll-hint__mouse"><span></span></span>
+      </a>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats" aria-label="Highlights">
+      <div class="container stats__grid">
+        <div class="stat reveal">
+          <span class="stat__num" data-count="3.9" data-decimals="1">0</span>
+          <span class="stat__label">GPA at Georgia Tech</span>
+        </div>
+        <div class="stat reveal">
+          <span class="stat__num" data-count="5">0</span>
+          <span class="stat__label">Industry, research &amp; teaching roles</span>
+        </div>
+        <div class="stat reveal">
+          <span class="stat__num" data-count="15">0</span>
+          <span class="stat__label">Technical projects</span>
+        </div>
+        <div class="stat reveal">
+          <span class="stat__num">May 2027</span>
+          <span class="stat__label">BS/MS graduation</span>
         </div>
       </div>
     </section>
-      
 
-    <!-- Education -->
-    <section id="education" class="bg-section" data-bg="images/TechTower.png">
-        <div class="content-wrapper">
-          <h2>Education</h2>
-          <div class="education-content">
-            <ul>
-              <li> 
-                <strong>BS in Computer Science, MS in Machine Learning</strong><br/>
-                Georgia Institute of Technology, Atlanta, GA<br/>
-                June 2022 – May 2027<br/>
-                GPA: 3.9<br/>
-                Concentrations: Cybersecurity &amp; Privacy, Artificial Intelligence<br/>
-                Relevant Coursework: Information Security, Reverse Malware Engineering, Enterprise Cyber Management, Data Structures &amp; Algorithms
-              </li>
-            </ul>
-            <div class="school-logo">
-              <img src="images/GTLogo.png" alt="Georgia Tech Logo" />
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__kicker mono">01 · about</span>
+          <h2 class="section__title">Security engineer at heart, builder by habit.</h2>
+        </header>
+
+        <div class="about">
+          <div class="about__text reveal">
+            <p>
+              I'm a Computer Science student at <strong>Georgia Tech</strong> pursuing a combined BS + MS, with
+              concentrations in <strong>Cybersecurity &amp; Privacy</strong> and <strong>Artificial Intelligence</strong>.
+            </p>
+            <p>
+              I'm currently a <strong>Graduate Teaching Assistant</strong> in Georgia Tech's School of Cybersecurity
+              and Privacy for <em>Human Dimensions of Cybersecurity</em> in the online master's program. Most recently
+              I interned at <strong>Deloitte</strong> as a Cybersecurity Intern, working on Oracle Cloud
+              IAM and role provisioning: designing least-privilege access models and RBAC structures for enterprise
+              clients. Before that I spent two terms at <strong>Keysight Technologies</strong> building C#/C++ tools used
+              in cleanroom manufacturing and engineering reporting.
+            </p>
+            <p>
+              I'm passionate about the intersection of <em>identity, security, and software engineering</em>, and I like
+              building projects that put that knowledge into practice, from Splunk detections mapped to MITRE ATT&amp;CK to
+              an ML pipeline that flags insider threats.
+            </p>
+          </div>
+
+          <aside class="edu-card reveal spotlight" aria-label="Education">
+            <div class="edu-card__logo">
+              <img src="images/GTLogo.png" alt="Georgia Institute of Technology" width="1038" height="248" loading="lazy" />
             </div>
-          </div>
-        </div>
-      </section>
-      
-  
-  <!-- Work Experience -->
-  <section id="work-experience" class="bg-section fade-in" data-bg="images/GoldenGateBridge.jpeg">
-    <div class="content-wrapper">
-      <h2>Work Experience</h2>
-
-      <!-- Deloitte -->
-      <div class="experience-entry">
-        <div class="text">
-          <strong>Cybersecurity Intern – Deloitte - New York, NY (June 2026 – August 2026)</strong><br/>
-          - Enforcing separation of duties across Oracle Cloud by auditing security policies against least-privilege standards.<br/>
-          - Creating 337 procurement agents and mapping 450+ scripts across 48 personas to secure role-based permissions.<br/>
-          - Building comparison logic to detect anomalies across 20K+ role combinations, closing test coverage gaps.
-        </div>
-        <div class="gif">
-          <img src="images/Deloitte.gif" alt="Coding in progress">
-        </div>
-      </div>
-
-      <!-- Keysight (NPI) -->
-      <div class="experience-entry">
-        <div class="text">
-          <strong>NPI Software Engineering Intern – Keysight Technologies - Santa Rosa, CA (May 2025 – November 2025)</strong><br/>
-          - Automating parsing and integration of marketing and test data in C# by combining Word, Excel, and databases.<br/>
-          - Enhancing legacy codebase by creating linked, interactive UI and database for dynamic report generation.<br/>
-          - Delivering technical presentations to leadership at global symposium, using feedback to refine and drive project impact.
-        </div>
-        <div class="gif">
-          <img src="images/Keysight Gif.gif" alt="Coding in progress">
-        </div>
-      </div>
-  
-      <!-- Keysight R&D Co-op -->
-      <div class="experience-entry">
-        <div class="text">
-          <strong>R&D Software Engineering Co-op – Keysight Technologies - Santa Clara, CA (June 2024 – December 2024)</strong><br/>
-          - Developing full-stack applications in C#, XAML, and C++ for fiber analysis, data analysis, and machine interfaces, with focuses on computer vision and multithreading.<br/>
-          - Building cleanroom software for fiber optics products to analyze and track beam quality and positioning.<br/>
-          - Creating firmware-supporting tools for phase measurement boards & optics, enhancing continuous integration.
-        </div>
-        <div class="gif">
-            <img src="images/pictureatkeysightsign.jpg" alt="Fiber optic software screenshot">
-        </div>
-      </div>
-  
-      <!-- Data-Driven Education -->
-      <div class="experience-entry">
-        <div class="text">
-          <strong>Machine Learning Engineer – Data-Driven Education (AI Sub-team) - Atlanta, GA (January 2024 – May 2025)</strong><br/>
-          - Collaborating with registrar's office to implement an AI chatbot within the student registration portal.<br/>
-          - Working with team to integrate AI chatbot with MongoDB registration database for seamless data interaction.<br/>
-          - Transitioning locally-stored chatbot and registration database to the cloud, using Azure and Mongo DB Atlas.
-        </div>
-        <div class="gif">
-          <img src="images/VIPlogo.jpg" alt="Fiber optic software screenshot">
-        </div>
-      </div>
-      
-  </section>
-  
-
-    <!-- Projects -->
-    <section id="projects" class="bg-section fade-in" data-bg="images/projects.jpg">
-      <div class="content-wrapper">
-        <h2>Projects</h2>
-
-        <!-- Featured: most recent 2 -->
-        <div class="featured-project">
-          <strong>Insider Threat Anomaly Detection</strong> <span class="project-date">— August 2026</span><br/>
-          <em>Python, pandas, scikit-learn, FastAPI, Docker, AWS EC2</em>
-          <ul>
-            <li>Engineered behavioral features from 30M+ raw activity logs (CERT Insider Threat Dataset) using pandas.</li>
-            <li>Trained and tuned an unsupervised Isolation Forest model, achieving a 3.03x anomaly detection lift on validated insiders.</li>
-            <li>Built a FastAPI REST API to serve model predictions, containerized with Docker, and deployed to AWS EC2.</li>
-          </ul>
-          <a href="https://github.com/keeratrahman/insider-threat-detection" target="_blank">View on GitHub →</a>
-        </div>
-
-        <div class="featured-project">
-          <strong>Splunk SOC Detection Project</strong> <span class="project-date">— August 2026</span><br/>
-          <em>Splunk, Docker, SPL, MITRE ATT&CK</em>
-          <ul>
-            <li>Built 6 Splunk detections across Windows, Sysmon, network telemetry mapped to MITRE ATT&CK T1190/T1566/T1078.</li>
-            <li>Detected SQL injection, Shellshock (CVE-2014-6271), and malicious macros in a 955K-event dataset.</li>
-            <li>Fixed raw XML/Sysmon parsing gaps via spath and field extraction for structured telemetry analysis.</li>
-          </ul>
-          <a href="https://github.com/keeratrahman/Splunk-SOC-Detection-Project" target="_blank">View on GitHub →</a>
-        </div>
-
-        <!-- Categorized project groups -->
-        <details class="project-category" open>
-          <summary>Security &amp; Forensics Projects</summary>
-          <ul>
-            <li>
-              <strong>Malware Analysis &amp; Reverse Engineering Labs</strong> <span class="project-date">— May 2026</span><br/>
-              <em>IDA Pro, x86 Assembly</em><br/>
-              - Performed static malware analysis in IDA Pro on viruses including Michelangelo, DOS7, SQL Slammer, and Harulf.<br/>
-              - Reverse-engineered assembly code to identify payload execution, triggers, and propagation mechanisms.<br/>
-              - Documented indicators of compromise (IOCs) and analyzed worm-based network attack behavior.
-            </li><br/>
-            <li>
-              <strong>Digital Forensics &amp; Incident Response Investigation</strong> <span class="project-date">— December 2025</span><br/>
-              <em>Autopsy, Ghidra, Steghide, Wireshark</em><br/>
-              - Analyzed disk images and system artifacts to reconstruct user activity and intent.<br/>
-              - Extracted and decrypted hidden evidence using password cracking, steganography, and packet analysis tools.<br/>
-              - Correlated forensic findings to document data exfiltration, malware preparation, and coordinated cyber activity.
-            </li><br/>
-            <li>
-              <strong>Cybersecurity Investigation Project – Breach Simulation</strong> <span class="project-date">— November 2025</span><br/>
-              <em>Python, Wireshark, OpenSSL</em><br/>
-              - Analyzed network traffic with Wireshark and cracked passwords using John the Ripper to recover leaked credentials.<br/>
-              - Developed Python tools using OpenSSL and ssl for certificate authentication and DNS-over-TLS queries.<br/>
-              - Built a TOTP generator with HMAC-SHA1 to demonstrate secure authentication mechanisms.
-            </li><br/>
-            <li>
-              <strong>Web Security Project</strong> <span class="project-date">— October 2025</span><br/>
-              <em>Python, MySQL</em><br/>
-              - Exploited SQL injection flaws to extract and modify database entries, bypassing multiple defense layers.<br/>
-              - Crafted and deployed XSS payloads to execute arbitrary JavaScript and steal session tokens.<br/>
-              - Designed CSRF attacks using forged requests to perform unauthorized user actions, bypassing token validation.
-            </li><br/>
-            <li>
-              <strong>Cryptography Project</strong> <span class="project-date">— September 2025</span><br/>
-              <em>Python</em><br/>
-              - Exploited length-extension vulnerabilities in MD5/SHA hashes to forge API requests and bypass authentication.<br/>
-              - Generated MD5 collisions to create programs with identical digests but differing behavior to evade integrity checks.<br/>
-              - Implemented padding-oracle decryption and Bleichenbacher RSA forgery to decrypt ciphertexts and forge signatures.
-            </li><br/>
-            <li>
-              <strong>Application Security Project</strong> <span class="project-date">— September 2025</span><br/>
-              <em>C, Python, x86</em><br/>
-              - Exploited buffer overflow vulnerabilities in C, reverse-engineering stacks to launch shellcode on ASLR systems.<br/>
-              - Built ROP chains to bypass DEP, enabling access to root directories in restricted execution environments.<br/>
-              - Created Python scripts and used GDB to analyze binaries, delivering exploits with shell and privilege escalation.
-            </li>
-          </ul>
-        </details>
-
-        <details class="project-category">
-          <summary>Machine Learning Projects</summary>
-          <ul>
-            <li>
-              <strong>Scene Classification and Segmentation Project</strong> <span class="project-date">— November 2025</span><br/>
-              <em>Python, PyTorch, scikit-learn, matplotlib</em><br/>
-              - Implemented CNNs in PyTorch for 15-class scene classification, achieving over 45% validation accuracy with custom architecture and optimizers.<br/>
-              - Built semantic segmentation model using ResNet-50 and PSPNet on CamVid dataset, reaching over 40% mIoU.<br/>
-              - Enhanced model generalization with data augmentation and dropout, reducing overfitting and improving accuracy by 7%.
-            </li>
-          </ul>
-        </details>
-
-        <details class="project-category">
-          <summary>Software &amp; Systems Projects</summary>
-          <ul>
-            <li>
-              <strong>Client-Server Chatroom Application</strong> <span class="project-date">— February 2025</span><br/>
-              <em>Python</em><br/>
-              - Developed a multi-client chatroom in Python using TCP sockets, enabling live messaging over persistent links.<br/>
-              - Engineered a custom application-layer protocol with code authentication, broadcasting, and direct messaging.<br/>
-              - Implemented advanced command parsing with emoticons, dynamic timestamps, and safe client disconnection.
-            </li><br/>
-            <li>
-              <strong>Interactive Corporate Database</strong> <span class="project-date">— August 2023</span><br/>
-              <em>MySQL</em><br/>
-              - Collaborated with the team to design and implement a multi-tiered relational database in MySQL.<br/>
-              - Constructed stored procedures for efficient extraction of qualitative and quantitative data.<br/>
-              - Developed a structured relational database, resulting in streamlined data management and enhanced usability.
-            </li><br/>
-            <li>
-              <strong>Dungeon Crawler Game App</strong> <span class="project-date">— December 2023</span><br/>
-              <em>Jira, Android Studio</em><br/>
-              - Coordinated team of 5 using Agile methodology to design a video game app for Android devices.<br/>
-              - Project Manager: Coordinated project timeline, reviewed code, and provided oversight using Jira and GitHub.<br/>
-              - Produced user-friendly friendly game through backend development, and writing testcases.
-            </li><br/>
-            <li>
-              <strong>Lifspan Dagta Analytics Project</strong> <span class="project-date">— November 2023</span><br/>
-              <em>RStudio</em><br/>
-              - Coordination with team to record randomly selected data relating to birth rates and death rates over time into a csv file.<br/>
-              - Utilizing RStudio to write R code, producing graphs and charts related to the data imported from the csv file. <br/>
-              - Worked with team to create a writeup through R-studio analyzing the relationships through R calculations and graphs. 
-            </li><br/>
-            <li>
-              <strong>CPU Creation</strong> <span class="project-date">— April 2024</span><br/>
-              - Simulated a functional CPU with memory and interrupt capabilities using circuit software.
-            </li><br/>
-            <li>
-              <strong>LC-3 Assembly Text Editor</strong> <span class="project-date">— December 2023</span><br/>
-              - Built subroutines and a text editor using LC-3 Assembly and user stack for memory.
-            </li>
-          </ul>
-        </details>
-      </div>
-    </section>
-
-    <!-- Skills -->
-    <section id="skills" class="bg-section" data-bg="images/TechTower.png">
-      <div class="content-wrapper">
-        <h2>Skills</h2>
-        <div class="skills-grid">
-          <div class="skill-category">
-            <strong>Languages</strong>
-            <ul>
-              <li>Python</li>
-              <li>C# / C</li>
-              <li>Java</li>
-              <li>SQL</li>
-              <li>x86</li>
-              <li>R</li>
-              <li>XAML</li>
-              <li>HTML</li>
-            </ul>
-          </div>
-          <div class="skill-category">
-            <strong>Software &amp; Tools</strong>
-            <ul>
-              <li>IDA Pro</li>
-              <li>Oracle Cloud</li>
-              <li>.NET / WinForms</li>
-              <li>MySQL</li>
-              <li>Docker</li>
-              <li>Git</li>
-              <li>Jira / BitBucket</li>
-            </ul>
-          </div>
-          <div class="skill-category">
-            <strong>Mathematics</strong>
-            <ul>
-              <li>Calculus &amp; Multivariable Calc</li>
-              <li>Linear Algebra</li>
-              <li>Probability &amp; Statistics</li>
-              <li>Discrete Math</li>
-            </ul>
-          </div>
+            <div class="edu-card__body">
+              <h3>BS Computer Science · MS Machine Learning</h3>
+              <p class="muted">Georgia Institute of Technology · Atlanta, GA</p>
+              <div class="edu-card__meta">
+                <span><strong>2022 – 2027</strong> Timeline</span>
+                <span><strong>3.9</strong> GPA</span>
+              </div>
+              <p class="edu-card__label mono">relevant coursework</p>
+              <ul class="tags">
+                <li>Information Security</li>
+                <li>Reverse Malware Engineering</li>
+                <li>Enterprise Cyber Management</li>
+                <li>Data Structures &amp; Algorithms</li>
+              </ul>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="bg-section" data-bg="images/contact-bg.jpg">
-      <div class="content-wrapper">
-        <h2>Contact</h2>
-        <p>Email: <a href="mailto:keeratrahman@gmail.com">keeratrahman@gmail.com</a></p>
-        <p>LinkedIn: <a href="https://linkedin.com/in/keerat-rahman" target="_blank">linkedin.com/in/keerat-rahman</a></p>
-        <p>Phone: 470-218-6520</p>
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section" id="experience">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__kicker mono">02 · experience</span>
+          <h2 class="section__title">Where I've worked</h2>
+        </header>
+
+        <ol class="timeline">
+          <li class="timeline__item reveal">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <article class="xp spotlight">
+              <div class="xp__media">
+                <img src="images/scp-logo.jpg" alt="Georgia Tech School of Cybersecurity and Privacy logo" loading="lazy" />
+              </div>
+              <div class="xp__body">
+                <div class="xp__head">
+                  <div>
+                    <h3 class="xp__role">Graduate Teaching Assistant</h3>
+                    <p class="xp__org">Georgia Tech · School of Cybersecurity &amp; Privacy <span class="muted">· Atlanta, GA</span></p>
+                  </div>
+                  <span class="xp__date mono">Aug 2026 – Present</span>
+                </div>
+                <p class="xp__course">Human Dimensions of Cybersecurity <span class="muted">(PUBP 8813 / CS 8803 OCY) · Online Master's program</span></p>
+                <ul class="xp__bullets">
+                  <li>Support online master's students through forum Q&amp;A and <strong>bi-weekly office hours</strong> on topics including threat modeling, the NIST Cybersecurity Framework, and cyber-psychology.</li>
+                  <li>Design grading rubrics for assignments and handle regrade requests to keep grading fair and consistent.</li>
+                  <li>Help run the course alongside the professor and a fellow TA in <strong>weekly planning meetings</strong>, resolving student logistics issues as they arise.</li>
+                </ul>
+                <ul class="tags">
+                  <li>Threat Modeling</li><li>NIST CSF</li><li>Cyber Psychology</li><li>Adversarial Thinking</li><li>Teaching</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+
+          <li class="timeline__item reveal">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <article class="xp spotlight">
+              <div class="xp__media xp__media--logo">
+                <img src="images/Deloitte.gif" alt="Deloitte logo animation" loading="lazy" />
+              </div>
+              <div class="xp__body">
+                <div class="xp__head">
+                  <div>
+                    <h3 class="xp__role">Cybersecurity Intern</h3>
+                    <p class="xp__org">Deloitte <span class="muted">· New York, NY</span></p>
+                  </div>
+                  <span class="xp__date mono">Jun 2026 – Aug 2026</span>
+                </div>
+                <ul class="xp__bullets">
+                  <li>Enforced separation of duties across Oracle Cloud by auditing security policies against least-privilege standards.</li>
+                  <li>Created <strong>337 procurement agents</strong> and mapped <strong>450+ scripts</strong> across 48 personas to secure role-based permissions.</li>
+                  <li>Built comparison logic to detect anomalies across <strong>20K+ role combinations</strong>, closing test coverage gaps.</li>
+                </ul>
+                <ul class="tags">
+                  <li>Oracle Cloud</li><li>IAM</li><li>RBAC</li><li>Least Privilege</li><li>Separation of Duties</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+
+          <li class="timeline__item reveal">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <article class="xp spotlight">
+              <div class="xp__media xp__media--logo">
+                <img src="images/keysight.gif" alt="Keysight logo animation" loading="lazy" />
+              </div>
+              <div class="xp__body">
+                <div class="xp__head">
+                  <div>
+                    <h3 class="xp__role">NPI Software Engineering Intern</h3>
+                    <p class="xp__org">Keysight Technologies <span class="muted">· Santa Rosa, CA</span></p>
+                  </div>
+                  <span class="xp__date mono">May 2025 – Nov 2025</span>
+                </div>
+                <ul class="xp__bullets">
+                  <li>Automated parsing and integration of marketing and test data in C#, combining Word, Excel, and databases.</li>
+                  <li>Enhanced a legacy codebase with a linked, interactive UI and database for dynamic report generation.</li>
+                  <li>Delivered technical presentations to leadership at a global symposium, using feedback to refine and drive project impact.</li>
+                </ul>
+                <ul class="tags">
+                  <li>C#</li><li>Databases</li><li>Word / Excel Automation</li><li>UI Development</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+
+          <li class="timeline__item reveal">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <article class="xp spotlight">
+              <div class="xp__media">
+                <img src="images/pictureatkeysightsign.jpg" alt="Keerat at the Keysight Technologies sign" loading="lazy" />
+              </div>
+              <div class="xp__body">
+                <div class="xp__head">
+                  <div>
+                    <h3 class="xp__role">R&amp;D Software Engineering Co-op</h3>
+                    <p class="xp__org">Keysight Technologies <span class="muted">· Santa Clara, CA</span></p>
+                  </div>
+                  <span class="xp__date mono">Jun 2024 – Dec 2024</span>
+                </div>
+                <ul class="xp__bullets">
+                  <li>Developed full-stack applications in C#, XAML, and C++ for fiber analysis, data analysis, and machine interfaces, focusing on computer vision and multithreading.</li>
+                  <li>Built cleanroom software for fiber optics products to analyze and track beam quality and positioning.</li>
+                  <li>Created firmware-supporting tools for phase measurement boards &amp; optics, enhancing continuous integration.</li>
+                </ul>
+                <ul class="tags">
+                  <li>C#</li><li>C++</li><li>XAML</li><li>Computer Vision</li><li>Multithreading</li><li>CI</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+
+          <li class="timeline__item reveal">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <article class="xp spotlight">
+              <div class="xp__media xp__media--logo">
+                <img src="images/VIPlogo.jpg" alt="Georgia Tech Vertically Integrated Projects logo" loading="lazy" />
+              </div>
+              <div class="xp__body">
+                <div class="xp__head">
+                  <div>
+                    <h3 class="xp__role">Machine Learning Engineer</h3>
+                    <p class="xp__org">Data-Driven Education · AI Sub-team <span class="muted">· Atlanta, GA</span></p>
+                  </div>
+                  <span class="xp__date mono">Jan 2024 – May 2025</span>
+                </div>
+                <ul class="xp__bullets">
+                  <li>Collaborated with the registrar's office to implement an AI chatbot within the student registration portal.</li>
+                  <li>Integrated the chatbot with a MongoDB registration database for seamless data interaction.</li>
+                  <li>Migrated the locally-stored chatbot and registration database to the cloud using Azure and MongoDB Atlas.</li>
+                </ul>
+                <ul class="tags">
+                  <li>AI Chatbot</li><li>MongoDB Atlas</li><li>Azure</li><li>Cloud Migration</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+        </ol>
       </div>
     </section>
 
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__kicker mono">03 · projects</span>
+          <h2 class="section__title">Things I've built &amp; broken</h2>
+          <p class="section__sub">Click any card for details. Filter by area, or click a skill below to see where I've used it.</p>
+        </header>
+
+        <div class="filters reveal" role="toolbar" aria-label="Filter projects">
+          <button class="filter is-active" data-filter="all" type="button">All <span class="filter__count"></span></button>
+          <button class="filter" data-filter="security" type="button">Security <span class="filter__count"></span></button>
+          <button class="filter" data-filter="ml" type="button">Machine Learning <span class="filter__count"></span></button>
+          <button class="filter" data-filter="software" type="button">Software &amp; Systems <span class="filter__count"></span></button>
+        </div>
+        <p class="skill-filter-note" id="skill-filter-note" hidden>
+          Showing projects using <strong id="skill-filter-name"></strong>
+          <button type="button" id="skill-filter-clear" class="link-btn">Clear ×</button>
+        </p>
+
+        <div class="projects" id="project-grid">
+
+          <!-- Featured -->
+          <article class="project project--featured spotlight tilt" data-category="security ml" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="project__top">
+              <span class="project__badge">Featured</span>
+              <span class="project__date mono">Aug 2026</span>
+            </div>
+            <h3 class="project__title">Insider Threat Anomaly Detection</h3>
+            <p class="project__summary">An end-to-end ML system that engineers behavioral features from 30M+ activity logs and flags insiders with a 3.03× detection lift, served via a containerized API on AWS.</p>
+            <div class="project__metric"><span>3.03×</span> anomaly detection lift</div>
+            <ul class="tags"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>FastAPI</li><li>Docker</li><li>AWS</li></ul>
+            <div class="project__details" hidden>
+              <ul>
+                <li>Engineered behavioral features from 30M+ raw activity logs (CERT Insider Threat Dataset) using pandas.</li>
+                <li>Trained and tuned an unsupervised Isolation Forest model, achieving a 3.03× anomaly detection lift on validated insiders.</li>
+                <li>Built a FastAPI REST API to serve model predictions, containerized with Docker, and deployed to AWS EC2.</li>
+              </ul>
+              <a href="https://github.com/keeratrahman/insider-threat-detection" target="_blank" rel="noopener" class="btn btn--primary btn--sm">View on GitHub</a>
+            </div>
+          </article>
+
+          <article class="project project--featured spotlight tilt" data-category="security" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="project__top">
+              <span class="project__badge">Featured</span>
+              <span class="project__date mono">Aug 2026</span>
+            </div>
+            <h3 class="project__title">Splunk SOC Detection Project</h3>
+            <p class="project__summary">Six production-style Splunk detections across Windows, Sysmon and network telemetry, mapped to MITRE ATT&amp;CK and validated on a 955K-event dataset.</p>
+            <div class="project__metric"><span>955K</span> events hunted</div>
+            <ul class="tags"><li>Splunk</li><li>SPL</li><li>MITRE ATT&amp;CK</li><li>Docker</li><li>Sysmon</li></ul>
+            <div class="project__details" hidden>
+              <ul>
+                <li>Built 6 Splunk detections across Windows, Sysmon, and network telemetry mapped to MITRE ATT&amp;CK T1190 / T1566 / T1078.</li>
+                <li>Detected SQL injection, Shellshock (CVE-2014-6271), and malicious macros in a 955K-event dataset.</li>
+                <li>Fixed raw XML/Sysmon parsing gaps via spath and field extraction for structured telemetry analysis.</li>
+              </ul>
+              <a href="https://github.com/keeratrahman/Splunk-SOC-Detection-Project" target="_blank" rel="noopener" class="btn btn--primary btn--sm">View on GitHub</a>
+            </div>
+          </article>
+
+          <!-- Security -->
+          <article class="project spotlight tilt" data-category="security" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="project__top"><span class="project__icon" aria-hidden="true">🦠</span><span class="project__date mono">May 2026</span></div>
+            <h3 class="project__title">Malware Analysis &amp; Reverse Engineering</h3>
+            <p class="project__summary">Static analysis of classic malware (Michelangelo, DOS7, SQL Slammer, Harulf) in IDA Pro.</p>
+            <ul class="tags"><li>IDA Pro</li><li>x86</li><li>Reverse Engineering</li></ul>
+            <div class="project__details" hidden>
+              <ul>
+                <li>Performed static malware analysis in IDA Pro on viruses including Michelangelo, DOS7, SQL Slammer, and Harulf.</li>
+                <li>Reverse-engineered assembly code to identify payload execution, triggers, and propagation mechanisms.</li>
+                <li>Documented indicators of compromise (IOCs) and analyzed worm-based network attack behavior.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project spotlight tilt" data-category="security" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="project__top"><span class="project__icon" aria-hidden="true">🔍</span><span class="project__date mono">Dec 2025</span></div>
+            <h3 class="project__title">Digital Forensics &amp; Incident Response</h3>
+            <p class="project__summary">Reconstructed user activity and exfiltration from disk images, hidden files and packet captures.</p>
+            <ul class="tags"><li>Autopsy</li><li>Ghidra</li><li>Steghide</li><li>Wireshark</li></ul>
+            <div class="project__details" hidden>
+              <ul>
+                <li>Analyzed disk images and system artifacts to reconstruct user activity and intent.</li>
+                <li>Extracted and decrypted hidden evidence using password cracking, steganography, and packet analysis tools.</li>
+                <li>Correlated forensic findings to document data exfiltration, malware preparation, and coordinated cyber activity.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project spotlight tilt" data-category="security" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="project__top"><span class="project__icon" aria-hidden="true">🚨</span><span class="project__date mono">Nov 2025</span></div>
+            <h3 class="project__title">Breach Simulation Investigation</h3>
+            <p class="project__summary">Recovered leaked credentials from network traffic and built TLS / TOTP tooling in Python.</p>
+            <ul class="tags"><li>Python</li><li>Wireshark</li><li>OpenSSL</li><li>John the Ripper</li></ul>
+            <div class="project__details" hidden>
+              <ul>
+                <li>Analyzed network traffic with Wireshark and cracked passwords using John the Ripper to recover leaked credentials.</li>
+                <li>Developed Python tools using OpenSSL and ssl for certificate authentication and DNS-over-TLS queries.</li>
+                <li>Built a TOTP generator with HMAC-SHA1 to demonstrate secure authentication mechanisms.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project spotlight tilt" data-category="security" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="project__top"><span class="project__icon" aria-hidden="true">🕸️</span><span class="project__date mono">Oct 2025</span></div>
+            <h3 class="project__title">Web Security Exploitation</h3>
+            <p class="project__summary">SQL injection, XSS session theft and CSRF attacks against layered defenses.</p>
+            <ul class="tags"><li>Python</li><li>MySQL</li><li>XSS</li><li>CSRF</li></ul>
+            <div class="project__details" hidden>
+              <ul>
+                <li>Exploited SQL injection flaws to extract and modify database entries, bypassing multiple defense layers.</li>
+                <li>Crafted and deployed XSS payloads to execute arbitrary JavaScript and steal session tokens.</li>
+                <li>Designed CSRF attacks using forged requests to perform unauthorized user actions, bypassing token validation.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project spotlight tilt" data-category="security" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="project__top"><span class="project__icon" aria-hidden="true">🔐</span><span class="project__date mono">Sep 2025</span></div>
+            <h3 class="project__title">Applied Cryptography Attacks</h3>
+            <p class="project__summary">Length-extension, MD5 collisions, padding oracles and Bleichenbacher RSA forgery.</p>
+            <ul class="tags"><li>Python</li><li>Cryptography</li></ul>
+            <div class="project__details" hidden>
+              <ul>
+                <li>Exploited length-extension vulnerabilities in MD5/SHA hashes to forge API requests and bypass authentication.</li>
+                <li>Generated MD5 collisions to create programs with identical digests but differing behavior to evade integrity checks.</li>
+                <li>Implemented padding-oracle decryption and Bleichenbacher RSA forgery to decrypt ciphertexts and forge signatures.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project spotlight tilt" data-category="security" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="project__top"><span class="project__icon" aria-hidden="true">💥</span><span class="project__date mono">Sep 2025</span></div>
+            <h3 class="project__title">Application Security &amp; Binary Exploitation</h3>
+            <p class="project__summary">Buffer overflows on ASLR systems and ROP chains to bypass DEP for privilege escalation.</p>
+            <ul class="tags"><li>C</li><li>Python</li><li>x86</li><li>GDB</li></ul>
+            <div class="project__details" hidden>
+              <ul>
+                <li>Exploited buffer overflow vulnerabilities in C, reverse-engineering stacks to launch shellcode on ASLR systems.</li>
+                <li>Built ROP chains to bypass DEP, enabling access to root directories in restricted execution environments.</li>
+                <li>Created Python scripts and used GDB to analyze binaries, delivering exploits with shell and privilege escalation.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- ML -->
+          <article class="project spotlight tilt" data-category="ml" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="project__top"><span class="project__icon" aria-hidden="true">🧠</span><span class="project__date mono">Nov 2025</span></div>
+            <h3 class="project__title">Scene Classification &amp; Segmentation</h3>
+            <p class="project__summary">Custom CNNs for 15-class scene classification and a ResNet-50 + PSPNet segmentation model on CamVid.</p>
+            <ul class="tags"><li>Python</li><li>PyTorch</li><li>scikit-learn</li><li>matplotlib</li></ul>
+            <div class="project__details" hidden>
+              <ul>
+                <li>Implemented CNNs in PyTorch for 15-class scene classification, achieving over 45% validation accuracy with custom architecture and optimizers.</li>
+                <li>Built a semantic segmentation model using ResNet-50 and PSPNet on the CamVid dataset, reaching over 40% mIoU.</li>
+                <li>Enhanced model generalization with data augmentation and dropout, reducing overfitting and improving accuracy by 7%.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Software & Systems -->
+          <article class="project spotlight tilt" data-category="software" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="project__top"><span class="project__icon" aria-hidden="true">💬</span><span class="project__date mono">Feb 2025</span></div>
+            <h3 class="project__title">Client-Server Chatroom</h3>
+            <p class="project__summary">Multi-client TCP chat with a custom application-layer protocol.</p>
+            <ul class="tags"><li>Python</li><li>TCP Sockets</li><li>Networking</li></ul>
+            <div class="project__details" hidden>
+              <ul>
+                <li>Developed a multi-client chatroom in Python using TCP sockets, enabling live messaging over persistent links.</li>
+                <li>Engineered a custom application-layer protocol with code authentication, broadcasting, and direct messaging.</li>
+                <li>Implemented advanced command parsing with emoticons, dynamic timestamps, and safe client disconnection.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project spotlight tilt" data-category="software" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="project__top"><span class="project__icon" aria-hidden="true">🖥️</span><span class="project__date mono">Apr 2024</span></div>
+            <h3 class="project__title">CPU Creation</h3>
+            <p class="project__summary">A functional simulated CPU with memory and interrupt capabilities.</p>
+            <ul class="tags"><li>Digital Logic</li><li>Computer Architecture</li></ul>
+            <div class="project__details" hidden>
+              <ul>
+                <li>Simulated a functional CPU with memory and interrupt capabilities using circuit software.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project spotlight tilt" data-category="software" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="project__top"><span class="project__icon" aria-hidden="true">🎮</span><span class="project__date mono">Dec 2023</span></div>
+            <h3 class="project__title">Dungeon Crawler Game App</h3>
+            <p class="project__summary">Android game built by a 5-person Agile team, where I served as project manager.</p>
+            <ul class="tags"><li>Android Studio</li><li>Jira</li><li>Git</li><li>Agile</li></ul>
+            <div class="project__details" hidden>
+              <ul>
+                <li>Coordinated a team of 5 using Agile methodology to design a video game app for Android devices.</li>
+                <li>Project Manager: coordinated the project timeline, reviewed code, and provided oversight using Jira and GitHub.</li>
+                <li>Produced a user-friendly game through backend development and writing test cases.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project spotlight tilt" data-category="software" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="project__top"><span class="project__icon" aria-hidden="true">⌨️</span><span class="project__date mono">Dec 2023</span></div>
+            <h3 class="project__title">LC-3 Assembly Text Editor</h3>
+            <p class="project__summary">A text editor written in LC-3 assembly using a user stack for memory.</p>
+            <ul class="tags"><li>LC-3 Assembly</li></ul>
+            <div class="project__details" hidden>
+              <ul>
+                <li>Built subroutines and a text editor using LC-3 Assembly and a user stack for memory.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project spotlight tilt" data-category="software" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="project__top"><span class="project__icon" aria-hidden="true">📊</span><span class="project__date mono">Nov 2023</span></div>
+            <h3 class="project__title">Lifespan Data Analytics</h3>
+            <p class="project__summary">Statistical analysis of birth and death rates over time in R.</p>
+            <ul class="tags"><li>R</li><li>RStudio</li><li>Statistics</li></ul>
+            <div class="project__details" hidden>
+              <ul>
+                <li>Coordinated with the team to record randomly selected birth-rate and death-rate data over time into a CSV file.</li>
+                <li>Used RStudio to write R code, producing graphs and charts from the imported data.</li>
+                <li>Co-authored a write-up analyzing the relationships using R calculations and graphs.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project spotlight tilt" data-category="software" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="project__top"><span class="project__icon" aria-hidden="true">🗄️</span><span class="project__date mono">Aug 2023</span></div>
+            <h3 class="project__title">Interactive Corporate Database</h3>
+            <p class="project__summary">Multi-tiered relational database with stored procedures for reporting.</p>
+            <ul class="tags"><li>MySQL</li><li>SQL</li><li>Database Design</li></ul>
+            <div class="project__details" hidden>
+              <ul>
+                <li>Collaborated with the team to design and implement a multi-tiered relational database in MySQL.</li>
+                <li>Constructed stored procedures for efficient extraction of qualitative and quantitative data.</li>
+                <li>Developed a structured relational database, resulting in streamlined data management and enhanced usability.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <p class="projects__empty" id="projects-empty" hidden>No projects match that filter.</p>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section" id="skills">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__kicker mono">04 · skills</span>
+          <h2 class="section__title">Toolbox</h2>
+          <p class="section__sub">Highlighted skills are clickable. They filter the projects above to show where I've used them.</p>
+        </header>
+
+        <div class="skills">
+          <div class="skill-group reveal spotlight">
+            <h3><span class="skill-group__icon" aria-hidden="true">{ }</span> Languages</h3>
+            <ul class="chips">
+              <li><button type="button" class="chip" data-skill="python">Python</button></li>
+              <li><button type="button" class="chip" data-skill="c#">C#</button></li>
+              <li><button type="button" class="chip" data-skill="c">C</button></li>
+              <li><button type="button" class="chip" data-skill="c++">C++</button></li>
+              <li><button type="button" class="chip" data-skill="java">Java</button></li>
+              <li><button type="button" class="chip" data-skill="sql|mysql">SQL</button></li>
+              <li><button type="button" class="chip" data-skill="x86">x86 Assembly</button></li>
+              <li><button type="button" class="chip" data-skill="r">R</button></li>
+              <li><button type="button" class="chip" data-skill="xaml">XAML</button></li>
+              <li><button type="button" class="chip" data-skill="html">HTML / CSS / JS</button></li>
+            </ul>
+          </div>
+
+          <div class="skill-group reveal spotlight">
+            <h3><span class="skill-group__icon" aria-hidden="true">0x</span> Security</h3>
+            <ul class="chips">
+              <li><button type="button" class="chip" data-skill="splunk|spl">Splunk / SPL</button></li>
+              <li><button type="button" class="chip" data-skill="mitre att&amp;ck">MITRE ATT&amp;CK</button></li>
+              <li><button type="button" class="chip" data-skill="ida pro">IDA Pro</button></li>
+              <li><button type="button" class="chip" data-skill="ghidra">Ghidra</button></li>
+              <li><button type="button" class="chip" data-skill="wireshark">Wireshark</button></li>
+              <li><button type="button" class="chip" data-skill="autopsy">Autopsy</button></li>
+              <li><button type="button" class="chip" data-skill="openssl">OpenSSL</button></li>
+              <li><button type="button" class="chip" data-skill="gdb">GDB</button></li>
+              <li><button type="button" class="chip" data-skill="iam">IAM / RBAC</button></li>
+            </ul>
+          </div>
+
+          <div class="skill-group reveal spotlight">
+            <h3><span class="skill-group__icon" aria-hidden="true">∑</span> ML &amp; Data</h3>
+            <ul class="chips">
+              <li><button type="button" class="chip" data-skill="pytorch">PyTorch</button></li>
+              <li><button type="button" class="chip" data-skill="scikit-learn">scikit-learn</button></li>
+              <li><button type="button" class="chip" data-skill="pandas">pandas</button></li>
+              <li><button type="button" class="chip" data-skill="matplotlib">matplotlib</button></li>
+              <li><button type="button" class="chip" data-skill="fastapi">FastAPI</button></li>
+              <li><button type="button" class="chip" data-skill="mongodb">MongoDB</button></li>
+            </ul>
+          </div>
+
+          <div class="skill-group reveal spotlight">
+            <h3><span class="skill-group__icon" aria-hidden="true">$_</span> Cloud &amp; Tools</h3>
+            <ul class="chips">
+              <li><button type="button" class="chip" data-skill="docker">Docker</button></li>
+              <li><button type="button" class="chip" data-skill="aws">AWS (EC2)</button></li>
+              <li><button type="button" class="chip" data-skill="azure">Azure</button></li>
+              <li><button type="button" class="chip" data-skill="oracle cloud">Oracle Cloud</button></li>
+              <li><button type="button" class="chip" data-skill=".net">.NET / WinForms</button></li>
+              <li><button type="button" class="chip" data-skill="git">Git</button></li>
+              <li><button type="button" class="chip" data-skill="jira">Jira / Bitbucket</button></li>
+            </ul>
+          </div>
+
+          <div class="skill-group reveal spotlight">
+            <h3><span class="skill-group__icon" aria-hidden="true">π</span> Mathematics</h3>
+            <ul class="chips">
+              <li><button type="button" class="chip" data-skill="">Multivariable Calculus</button></li>
+              <li><button type="button" class="chip" data-skill="">Linear Algebra</button></li>
+              <li><button type="button" class="chip" data-skill="">Probability &amp; Statistics</button></li>
+              <li><button type="button" class="chip" data-skill="">Discrete Math</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TERMINAL ============ -->
+    <section class="section" id="terminal">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__kicker mono">05 · terminal</span>
+          <h2 class="section__title">Prefer the command line?</h2>
+          <p class="section__sub">This is a real (tiny) shell. Type <code>help</code> to get started, or click a suggestion.</p>
+        </header>
+
+        <div class="term reveal" id="term">
+          <div class="term__bar">
+            <span class="term__lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="term__title mono">guest@keerat-rahman: ~</span>
+          </div>
+          <div class="term__body mono" id="term-body" role="log" aria-live="polite">
+            <div class="term__output" id="term-output"></div>
+            <form class="term__line" id="term-form" autocomplete="off">
+              <label for="term-input" class="term__prompt"><span class="t-green">guest@keerat</span>:<span class="t-blue">~</span>$</label>
+              <input id="term-input" class="term__input" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command" />
+            </form>
+          </div>
+          <div class="term__suggest" id="term-suggest" aria-label="Suggested commands">
+            <button type="button" data-cmd="whoami">whoami</button>
+            <button type="button" data-cmd="experience">experience</button>
+            <button type="button" data-cmd="projects">projects</button>
+            <button type="button" data-cmd="skills">skills</button>
+            <button type="button" data-cmd="contact">contact</button>
+            <button type="button" data-cmd="sudo hire keerat">sudo hire keerat</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section section--contact" id="contact">
+      <div class="container">
+        <div class="contact reveal spotlight">
+          <span class="section__kicker mono">06 · contact</span>
+          <h2 class="contact__title">Let's build something <span class="gradient-text">secure</span>.</h2>
+          <p class="contact__lead">
+            I'm interested in security engineering, IAM, detection engineering, and software roles.
+            The fastest way to reach me is email.
+          </p>
+
+          <div class="contact__actions">
+            <a class="btn btn--primary btn--lg" href="mailto:keeratrahman@gmail.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+              keeratrahman@gmail.com
+            </a>
+            <button class="btn btn--ghost btn--lg" type="button" id="copy-email" data-email="keeratrahman@gmail.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <span>Copy email</span>
+            </button>
+          </div>
+
+          <ul class="contact__links">
+            <li><a href="https://linkedin.com/in/keerat-rahman" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="https://github.com/keeratrahman" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li><a href="tel:+14702186520">470-218-6520</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p>&copy; 2025 Keerat Rahman</p>
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year">2026</span> Keerat Rahman</p>
+      <p class="muted mono">Hand-built with HTML, CSS &amp; vanilla JS · <a href="#hero">back to top ↑</a></p>
+    </div>
   </footer>
+
+  <!-- Project details modal -->
+  <dialog class="modal" id="project-modal" aria-labelledby="modal-title">
+    <div class="modal__inner">
+      <button class="icon-btn modal__close" type="button" id="modal-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <p class="modal__date mono" id="modal-date"></p>
+      <h3 class="modal__title" id="modal-title"></h3>
+      <div class="modal__tags" id="modal-tags"></div>
+      <div class="modal__body" id="modal-body"></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="scripts/main.js"></script>
 </body>

@@ -1,0 +1,19 @@
+# Normalize line endings so the repo behaves the same on Windows and macOS.
+# Text files are stored with LF in git and checked out as LF everywhere.
+* text=auto eol=lf
+
+*.html text eol=lf
+*.css  text eol=lf
+*.js   text eol=lf
+*.json text eol=lf
+*.md   text eol=lf
+
+# Binary assets: never touch line endings
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.webp binary
+*.svg  text eol=lf
+*.pdf  binary
+*.ico  binary
