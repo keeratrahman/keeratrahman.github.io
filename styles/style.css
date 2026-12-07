@@ -421,6 +421,7 @@ body::before {
 .modal__body ul { display: grid; gap: 0.75rem; margin-bottom: 1.6rem; }
 .modal__body li { position: relative; padding-left: 1.4rem; color: var(--text-2); }
 .modal__body li::before { content: "▹"; position: absolute; left: 0; color: var(--accent); }
+.modal__body p { color: var(--text-2); margin-bottom: 1.6rem; }
 
 /* ---------- Skills ---------- */
 .skills { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.2rem; }

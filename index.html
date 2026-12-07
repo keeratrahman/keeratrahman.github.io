@@ -152,7 +152,7 @@
           <span class="stat__label">Industry, research &amp; teaching roles</span>
         </div>
         <div class="stat reveal">
-          <span class="stat__num" data-count="15">0</span>
+          <span class="stat__num" data-count="17">0</span>
           <span class="stat__label">Technical projects</span>
         </div>
         <div class="stat reveal">
@@ -381,6 +381,36 @@
         <div class="projects" id="project-grid">
 
           <!-- Featured -->
+          <article class="project project--featured spotlight tilt" data-category="security software" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="project__top">
+              <span class="project__badge">Featured</span>
+              <span class="project__date mono">Dec 2026</span>
+            </div>
+            <h3 class="project__title">cfgtool: AI-Assisted Binary Analysis</h3>
+            <p class="project__summary">A control-flow and data-dependence analyzer for x86 binaries that lets an LLM agent triage malware and audit programs and firmware for vulnerabilities, exposed through a CLI, an OpenRouter agent and an MCP server.</p>
+            <div class="project__metric"><span>5 / 5</span> vulnerable samples flagged, 0 false positives</div>
+            <ul class="tags"><li>Python</li><li>x86</li><li>Capstone</li><li>LLM Agents</li><li>MCP</li><li>C</li></ul>
+            <div class="project__details" hidden>
+              <p>Built a Capstone-based engine that maps the control flow and data dependencies of x86 programs (16/32/64-bit) across raw, PE, Intel HEX firmware and ELF formats, then exposed it as tools for an LLM agent and an MCP server. The agent triages malware and audits code for stack overflows, format strings and command injection. It correctly flagged all 5 vulnerable sample programs with no false positives on their fixed versions, and it resists prompt injection hidden in a binary's symbol names.</p>
+              <a href="https://github.com/keeratrahman/cfgtool/tree/vulnerability-check" target="_blank" rel="noopener" class="btn btn--primary btn--sm">View on GitHub</a>
+            </div>
+          </article>
+
+          <article class="project project--featured spotlight tilt" data-category="ml" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="project__top">
+              <span class="project__badge">Featured</span>
+              <span class="project__date mono">Nov 2026</span>
+            </div>
+            <h3 class="project__title">AI-Generated Image Detection</h3>
+            <p class="project__summary">A team research project testing whether a detector's architecture (CNN vs. ViT) affects how well it generalizes to image generators it never saw during training.</p>
+            <div class="project__metric"><span>+7.5</span> AUC points, ViT over CNN on unseen generators</div>
+            <ul class="tags"><li>Python</li><li>PyTorch</li><li>timm</li><li>CLIP</li><li>scikit-learn</li><li>matplotlib</li></ul>
+            <div class="project__details" hidden>
+              <p>For a team research project, I built the PyTorch training and evaluation pipeline, ran the sweeps, ablations and final multi-seed runs, and added a bootstrap confidence interval, a CLIP linear-probe baseline and Grad-CAM visualizations. The result: a ViT (DeiT-S) beat a parameter-matched CNN (ResNet-50) by 7.5 AUC points (95% CI [6.7, 8.2]) on generators it never saw in training.</p>
+              <a href="https://github.com/keeratrahman/AI-Image-Detection" target="_blank" rel="noopener" class="btn btn--primary btn--sm">View on GitHub</a>
+            </div>
+          </article>
+
           <article class="project project--featured spotlight tilt" data-category="security ml" tabindex="0" role="button" aria-haspopup="dialog">
             <div class="project__top">
               <span class="project__badge">Featured</span>
