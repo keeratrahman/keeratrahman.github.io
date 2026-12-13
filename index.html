@@ -152,7 +152,7 @@
           <span class="stat__label">Industry, research &amp; teaching roles</span>
         </div>
         <div class="stat reveal">
-          <span class="stat__num" data-count="17">0</span>
+          <span class="stat__num" data-count="18">0</span>
           <span class="stat__label">Technical projects</span>
         </div>
         <div class="stat reveal">
@@ -454,6 +454,22 @@
           </article>
 
           <!-- Security -->
+          <article class="project spotlight tilt" data-category="security ml" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="project__top"><span class="project__icon" aria-hidden="true">📟</span><span class="project__date mono">Nov 2026</span></div>
+            <h3 class="project__title">Agent on Call: Guardrailed AI Incident Responder</h3>
+            <p class="project__summary">Hardened and governed an LLM incident-response agent, and validated its findings through manual investigation of three simulated breaches.</p>
+            <ul class="tags"><li>Python</li><li>LangChain</li><li>Ollama</li><li>LLM Agents</li><li>Prompt Injection</li><li>Incident Response</li></ul>
+            <div class="project__details" hidden>
+              <ul>
+                <li>Engineered the system prompt and tool descriptions for a LangChain agent on a local Ollama model, replacing fabricated findings with evidence-based analysis.</li>
+                <li>Independently investigated three incidents: an MFA-push phishing compromise, a password spray within a 19,869-line authentication log, and prompt injections planted in an email and an endpoint log.</li>
+                <li>Audited agent reports against source evidence, identifying hallucinations, context loss, injection and overreach.</li>
+                <li>Defined the agent's action policy: human approval for disruptive responses, prohibited credential resets, and protection of business-critical infrastructure.</li>
+                <li>Conducted a post-incident review of an injection-driven DNS outage and authored a deployment recommendation for unattended operation.</li>
+              </ul>
+            </div>
+          </article>
+
           <article class="project spotlight tilt" data-category="security" tabindex="0" role="button" aria-haspopup="dialog">
             <div class="project__top"><span class="project__icon" aria-hidden="true">🦠</span><span class="project__date mono">May 2026</span></div>
             <h3 class="project__title">Malware Analysis &amp; Reverse Engineering</h3>
